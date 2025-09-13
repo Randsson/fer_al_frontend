@@ -1,14 +1,18 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useEvent } from '../../hooks/useEvents';
+import { useAuth } from '../../contexts/AuthContext';
 import LoadingSpinner from '../../components/UI/LoadingSpinner';
+import InterestButton from '../../components/UI/InterestButton';
+import ReviewsList from '../../components/Reviews/ReviewsList';
 import { 
   CalendarDaysIcon, 
   MapPinIcon, 
   ClockIcon,
   UserIcon,
   HeartIcon,
-  StarIcon
+  StarIcon,
+  PencilIcon
 } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { format } from 'date-fns';
@@ -16,6 +20,7 @@ import { ptBR } from 'date-fns/locale';
 
 const EventDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const { user } = useAuth();
   const { event, loading, error, toggleInterest } = useEvent(parseInt(id!));
 
   if (loading) {
@@ -83,15 +88,28 @@ const EventDetailsPage: React.FC = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
               {event.title}
             </h1>
-            <div className="flex items-center space-x-6 text-white">
-              <div className="flex items-center space-x-2">
-                <CalendarDaysIcon className="w-5 h-5" />
-                <span>{formatDate(event.start_date)}</span>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-6 text-white">
+                <div className="flex items-center space-x-2">
+                  <CalendarDaysIcon className="w-5 h-5" />
+                  <span>{formatDate(event.start_date)}</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <ClockIcon className="w-5 h-5" />
+                  <span>{formatTime(event.start_date)} - {formatTime(event.end_date)}</span>
+                </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <ClockIcon className="w-5 h-5" />
-                <span>{formatTime(event.start_date)} - {formatTime(event.end_date)}</span>
-              </div>
+
+              {/* Edit Button for Organizer */}
+              {user && (user.id === event.organizer.id || user.user_type === 'admin') && (
+                <Link
+                  to={`/events/${event.id}/edit`}
+                  className="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm text-white border border-white/30 rounded-lg hover:bg-white/30 transition-colors"
+                >
+                  <PencilIcon className="w-4 h-4 mr-2" />
+                  Editar Evento
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -177,7 +195,7 @@ const EventDetailsPage: React.FC = () => {
                     <div className="flex items-center space-x-1">
                       <StarIcon className="w-4 h-4 text-yellow-400 fill-current" />
                       <span className="text-gray-600">
-                        {event.average_rating > 0 ? event.average_rating.toFixed(1) : 'N/A'}
+                        {event.average_rating && typeof event.average_rating === 'number' && Number.isFinite(event.average_rating) && event.average_rating > 0 ? event.average_rating.toFixed(1) : 'N/A'}
                       </span>
                       <span className="text-gray-400">
                         ({event.total_reviews} avaliações)
@@ -188,21 +206,12 @@ const EventDetailsPage: React.FC = () => {
               </div>
 
               {/* Interest Button */}
-              <button
-                onClick={toggleInterest}
-                className={`w-full mt-6 flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-colors ${
-                  event.user_interested
-                    ? 'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100'
-                    : 'bg-primary-50 text-primary-700 border border-primary-200 hover:bg-primary-100'
-                }`}
-              >
-                {event.user_interested ? (
-                  <HeartSolidIcon className="w-5 h-5 mr-2" />
-                ) : (
-                  <HeartIcon className="w-5 h-5 mr-2" />
-                )}
-                {event.user_interested ? 'Remover interesse' : 'Tenho interesse'}
-              </button>
+              <InterestButton
+                isInterested={event.user_interested || false}
+                onToggle={toggleInterest}
+                className="w-full mt-6"
+                variant="button"
+              />
             </div>
 
             {/* Map Placeholder */}
@@ -233,6 +242,11 @@ const EventDetailsPage: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Reviews Section */}
+        <div className="mt-8">
+          <ReviewsList eventId={event.id} />
         </div>
       </div>
     </div>

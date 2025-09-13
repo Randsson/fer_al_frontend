@@ -118,7 +118,7 @@ const EventCard: React.FC<EventCardProps> = ({
             <div className="flex items-center space-x-1">
               <StarIcon className="w-4 h-4 text-yellow-400 fill-current" />
               <span className="text-sm text-gray-600">
-                {event.average_rating && event.average_rating > 0 ? event.average_rating.toFixed(1) : 'N/A'}
+                {event.average_rating && typeof event.average_rating === 'number' && Number.isFinite(event.average_rating) && event.average_rating > 0 ? event.average_rating.toFixed(1) : 'N/A'}
               </span>
               <span className="text-xs text-gray-400">
                 ({event.total_reviews} avaliações)

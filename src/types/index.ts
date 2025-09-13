@@ -67,7 +67,7 @@ export interface Event {
   status: 'draft' | 'published' | 'cancelled' | 'finished';
   featured: boolean;
   duration_hours: number;
-  average_rating: number;
+  average_rating: number | null;
   total_reviews: number;
   category: Category;
   organizer: {
