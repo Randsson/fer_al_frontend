@@ -29,6 +29,9 @@ api.interceptors.request.use((config) => {
   const token = localStorage.getItem('authToken');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+    console.log('API Request with token:', config.url);
+  } else {
+    console.log('API Request without token:', config.url);
   }
   return config;
 });
@@ -134,6 +137,11 @@ export const eventsAPI = {
 
   getUpcoming: async (): Promise<Event[]> => {
     const response: AxiosResponse<ApiResponse<Event[]>> = await api.get('/events/upcoming');
+    return response.data.data!;
+  },
+
+  getInterested: async (): Promise<Event[]> => {
+    const response: AxiosResponse<ApiResponse<Event[]>> = await api.get('/events/interested');
     return response.data.data!;
   },
 

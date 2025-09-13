@@ -206,12 +206,22 @@ const EventDetailsPage: React.FC = () => {
               </div>
 
               {/* Interest Button */}
-              <InterestButton
-                isInterested={event.user_interested || false}
-                onToggle={toggleInterest}
-                className="w-full mt-6"
-                variant="button"
-              />
+              {user ? (
+                <InterestButton
+                  isInterested={event.user_interested || false}
+                  onToggle={toggleInterest}
+                  className="w-full mt-6"
+                  variant="button"
+                />
+              ) : (
+                <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <p className="text-blue-800 text-sm">
+                    <Link to="/login" className="font-medium hover:underline">
+                      Faça login
+                    </Link> para demonstrar interesse neste evento
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Map Placeholder */}

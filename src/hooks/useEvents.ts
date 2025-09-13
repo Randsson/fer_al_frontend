@@ -31,11 +31,19 @@ export const useEvents = (filters?: EventFilters) => {
     fetchEvents(newFilters);
   };
 
+  // Função para atualizar um evento específico na lista
+  const updateEvent = (updatedEvent: Event) => {
+    setEvents(prev => prev.map(event => 
+      event.id === updatedEvent.id ? updatedEvent : event
+    ));
+  };
+
   return {
     events,
     loading,
     error,
     refetch,
+    updateEvent,
   };
 };
 
@@ -118,15 +126,28 @@ export const useEvent = (id: number) => {
   }, [id]);
 
   const toggleInterest = async () => {
-    if (!event) return;
+    if (!event) {
+      console.log('toggleInterest: No event found');
+      return;
+    }
+
+    console.log('toggleInterest: Starting toggle for event', event.id);
 
     try {
       const result = await eventsAPI.toggleInterest(event.id);
+      console.log('toggleInterest: API response', result);
+      
+      // Atualizar o estado local imediatamente
       setEvent(prev => prev ? { ...prev, user_interested: result.interested } : null);
+      
+      // Buscar o evento atualizado do servidor para garantir sincronização
+      const updatedEvent = await eventsAPI.getById(event.id);
+      setEvent(updatedEvent);
       
       const message = result.interested ? 'Interesse adicionado!' : 'Interesse removido!';
       toast.success(message);
     } catch (err: any) {
+      console.error('toggleInterest: Error', err);
       const message = err.response?.data?.message || 'Erro ao atualizar interesse';
       toast.error(message);
     }
