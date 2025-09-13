@@ -1,46 +1,212 @@
-# Getting Started with Create React App
+# Fer Al Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Interface web moderna para a plataforma Fer Al - conectando organizadores e visitantes de feirinhas em Alagoas.
 
-## Available Scripts
+## 🚀 Tecnologias
 
-In the project directory, you can run:
+- **React 18** com TypeScript
+- **Tailwind CSS** para estilização
+- **React Router** para navegação
+- **Axios** para requisições HTTP
+- **React Hook Form** para formulários
+- **React Toastify** para notificações
+- **Heroicons** para ícones
+- **date-fns** para manipulação de datas
 
-### `npm start`
+## 📦 Instalação
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+# Clone o repositório
+git clone <repository-url>
+cd fer-al-frontend
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+# Instale as dependências
+npm install
 
-### `npm test`
+# Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env com suas configurações
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Inicie o servidor de desenvolvimento
+npm start
+```
 
-### `npm run build`
+## 🛠️ Scripts Disponíveis
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# Desenvolvimento
+npm start          # Inicia servidor de desenvolvimento
+npm run dev        # Alias para npm start
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Build
+npm run build      # Gera build de produção
+npm run preview    # Preview do build de produção
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Testes
+npm test           # Executa testes
+npm run test:watch # Executa testes em modo watch
 
-### `npm run eject`
+# Linting e Formatação
+npm run lint       # Executa ESLint
+npm run lint:fix   # Corrige problemas do ESLint
+npm run format     # Formata código com Prettier
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+# Análise
+npm run analyze    # Analisa bundle size
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🏗️ Estrutura do Projeto
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```
+src/
+├── components/           # Componentes reutilizáveis
+│   ├── Auth/            # Componentes de autenticação
+│   ├── Events/          # Componentes relacionados a eventos
+│   ├── Layout/          # Layout e navegação
+│   └── UI/              # Componentes de interface
+├── contexts/            # Context providers (Auth, etc.)
+├── hooks/               # Custom hooks
+├── pages/               # Páginas da aplicação
+│   ├── Auth/           # Páginas de autenticação
+│   ├── Events/         # Páginas de eventos
+│   ├── Home/           # Página inicial
+│   └── Profile/        # Páginas de perfil
+├── services/           # Serviços e API clients
+├── types/              # Definições TypeScript
+├── utils/              # Utilitários e helpers
+└── config/             # Configurações da aplicação
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 🎨 Funcionalidades
 
-## Learn More
+### ✅ Implementadas
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Autenticação completa** (login, registro, perfil)
+- **Listagem de eventos** com filtros e busca
+- **Detalhes de eventos** com informações completas
+- **Sistema de categorias** com cores e ícones
+- **Interface responsiva** para mobile e desktop
+- **Navegação intuitiva** com header e footer
+- **Notificações toast** para feedback do usuário
+- **Formulários validados** com React Hook Form
+- **Loading states** e tratamento de erros
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 🚧 Em Desenvolvimento
+
+- **Mapa interativo** para visualização de eventos
+- **Sistema de avaliações** e comentários
+- **Criação/edição de eventos** (organizadores)
+- **Notificações em tempo real**
+- **Sistema de interesse** em eventos
+- **Área administrativa**
+
+## 🔗 Integração com API
+
+A aplicação se integra com a API Rails do Fer Al através de:
+
+- **Endpoints REST** para todas as operações
+- **Autenticação JWT** com tokens seguros
+- **Interceptors Axios** para tratamento automático de erros
+- **Context API** para gerenciamento de estado global
+
+### Configuração da API
+
+Certifique-se de que a API Rails esteja rodando na porta 3000:
+
+```bash
+# No diretório da API Rails
+rails server -p 3000
+```
+
+## 📱 Design System
+
+### Cores Primárias
+- **Primary**: Tons de laranja (#f3760b)
+- **Secondary**: Tons de verde (#22c55e)
+- **Gray**: Escala de cinzas para textos e backgrounds
+
+### Componentes Reutilizáveis
+- **Buttons**: `.btn-primary`, `.btn-secondary`, `.btn-outline`
+- **Forms**: `.input-field` com validação integrada
+- **Cards**: `.card`, `.card-hover` para eventos
+- **Loading**: Spinner com diferentes tamanhos
+
+## 🌐 Deploy
+
+### Build de Produção
+
+```bash
+npm run build
+```
+
+### Deploy com Netlify/Vercel
+
+1. Conecte seu repositório
+2. Configure as variáveis de ambiente:
+   - `REACT_APP_API_URL`: URL da API em produção
+3. O deploy será automático a cada push
+
+### Deploy com Docker
+
+```dockerfile
+FROM node:18-alpine as build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/build /usr/share/nginx/html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+```
+
+## 🧪 Testes
+
+```bash
+# Executar todos os testes
+npm test
+
+# Testes com coverage
+npm run test:coverage
+
+# Testes E2E (se configurado)
+npm run test:e2e
+```
+
+## 📊 Performance
+
+- **Code Splitting** automático por rotas
+- **Lazy Loading** de componentes pesados
+- **Otimização de imagens** com loading lazy
+- **Bundle Analyzer** para análise de tamanho
+
+## 🔒 Segurança
+
+- **Sanitização** de inputs do usuário
+- **Validação** client-side e server-side
+- **Headers de segurança** configurados
+- **JWT tokens** com expiração automática
+
+## 🤝 Contribuição
+
+1. Fork o projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+
+## 📞 Suporte
+
+- **Email**: suporte@feral.com
+- **Documentação**: [docs.feral.com](https://docs.feral.com)
+- **Issues**: Use o GitHub Issues para reportar bugs
+
+---
+
+**Fer Al Frontend** - Conectando pessoas através da cultura local! 🎪✨
