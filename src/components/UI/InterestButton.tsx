@@ -19,6 +19,7 @@ const InterestButton: React.FC<InterestButtonProps> = ({
   disabled = false,
   className = ''
 }) => {
+  console.log('InterestButton: Rendering with isInterested =', isInterested);
   const sizeClasses = {
     sm: 'w-4 h-4',
     md: 'w-5 h-5',

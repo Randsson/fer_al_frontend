@@ -138,14 +138,20 @@ export const useEvent = (id: number) => {
       console.log('toggleInterest: API response', result);
       
       // Atualizar o estado local imediatamente
-      setEvent(prev => prev ? { ...prev, user_interested: result.interested } : null);
-      
-      // Buscar o evento atualizado do servidor para garantir sincronização
-      const updatedEvent = await eventsAPI.getById(event.id);
-      setEvent(updatedEvent);
+      setEvent(prev => {
+        if (!prev) return null;
+        const updated = { ...prev, user_interested: result.interested };
+        console.log('toggleInterest: Updated event state', updated);
+        return updated;
+      });
       
       const message = result.interested ? 'Interesse adicionado!' : 'Interesse removido!';
       toast.success(message);
+      
+      // Buscar o evento atualizado do servidor para garantir sincronização
+      const updatedEvent = await eventsAPI.getById(event.id);
+      console.log('toggleInterest: Server updated event', updatedEvent);
+      setEvent(updatedEvent);
     } catch (err: any) {
       console.error('toggleInterest: Error', err);
       const message = err.response?.data?.message || 'Erro ao atualizar interesse';
