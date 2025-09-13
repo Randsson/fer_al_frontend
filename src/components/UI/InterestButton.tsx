@@ -8,6 +8,7 @@ interface InterestButtonProps {
   variant?: 'button' | 'icon';
   size?: 'sm' | 'md' | 'lg';
   disabled?: boolean;
+  className?: string;
 }
 
 const InterestButton: React.FC<InterestButtonProps> = ({
@@ -15,7 +16,8 @@ const InterestButton: React.FC<InterestButtonProps> = ({
   onToggle,
   variant = 'button',
   size = 'md',
-  disabled = false
+  disabled = false,
+  className = ''
 }) => {
   const sizeClasses = {
     sm: 'w-4 h-4',
@@ -45,7 +47,7 @@ const InterestButton: React.FC<InterestButtonProps> = ({
             : 'bg-white/80 text-gray-600 hover:bg-white hover:text-red-600'
           }
           ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:scale-110'}
-          backdrop-blur-sm shadow-sm
+          backdrop-blur-sm shadow-sm ${className}
         `}
         title={isInterested ? 'Remover interesse' : 'Demonstrar interesse'}
       >
@@ -70,6 +72,7 @@ const InterestButton: React.FC<InterestButtonProps> = ({
           : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
         }
         ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:shadow-md'}
+        ${className}
       `}
     >
       {isInterested ? (
