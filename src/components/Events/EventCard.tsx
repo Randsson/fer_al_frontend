@@ -1,14 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Event } from '../../types';
+import InterestButton from '../UI/InterestButton';
 import { 
   CalendarDaysIcon, 
   MapPinIcon, 
   StarIcon,
-  HeartIcon,
   ClockIcon
 } from '@heroicons/react/24/outline';
-import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 
@@ -23,9 +22,7 @@ const EventCard: React.FC<EventCardProps> = ({
   onToggleInterest, 
   showInterestButton = false 
 }) => {
-  const handleToggleInterest = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleToggleInterest = async () => {
     if (onToggleInterest) {
       onToggleInterest(event.id);
     }
@@ -67,16 +64,14 @@ const EventCard: React.FC<EventCardProps> = ({
 
           {/* Interest Button */}
           {showInterestButton && (
-            <button
-              onClick={handleToggleInterest}
-              className="absolute top-3 right-3 p-2 bg-white/90 backdrop-blur-sm rounded-full hover:bg-white transition-colors"
-            >
-              {event.user_interested ? (
-                <HeartSolidIcon className="w-5 h-5 text-red-500" />
-              ) : (
-                <HeartIcon className="w-5 h-5 text-gray-600" />
-              )}
-            </button>
+            <div className="absolute top-3 right-3">
+              <InterestButton
+                isInterested={event.user_interested || false}
+                onToggle={handleToggleInterest}
+                variant="icon"
+                size="md"
+              />
+            </div>
           )}
 
           {/* Category */}
@@ -123,7 +118,7 @@ const EventCard: React.FC<EventCardProps> = ({
             <div className="flex items-center space-x-1">
               <StarIcon className="w-4 h-4 text-yellow-400 fill-current" />
               <span className="text-sm text-gray-600">
-                {event.average_rating > 0 ? event.average_rating.toFixed(1) : 'N/A'}
+                {event.average_rating && event.average_rating > 0 ? event.average_rating.toFixed(1) : 'N/A'}
               </span>
               <span className="text-xs text-gray-400">
                 ({event.total_reviews} avaliações)
