@@ -12,7 +12,8 @@ import {
   CalendarDaysIcon, 
   MapPinIcon, 
   InformationCircleIcon,
-  TrashIcon
+  TrashIcon,
+  PhotoIcon
 } from '@heroicons/react/24/outline';
 
 const schema = yup.object({
@@ -34,6 +35,7 @@ const EditEventPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [eventImages, setEventImages] = useState<Array<{ url: string; caption: string }>>([]);
 
   const {
     register,
@@ -47,6 +49,10 @@ const EditEventPage: React.FC = () => {
   });
 
   const startDate = watch('start_date');
+
+  const addImage = (url: string, caption: string) => {
+    setEventImages(prev => [...prev, { url, caption }]);
+  };
 
   // Carregar evento
   useEffect(() => {
@@ -92,6 +98,18 @@ const EditEventPage: React.FC = () => {
       }
 
       await eventsAPI.update(parseInt(id!), data);
+      
+      // Adicionar imagens se houver
+      if (eventImages.length > 0) {
+        for (const image of eventImages) {
+          try {
+            await eventsAPI.addImage(parseInt(id!), image);
+          } catch (imageError) {
+            console.warn('Erro ao adicionar imagem:', imageError);
+          }
+        }
+      }
+      
       toast.success('Evento atualizado com sucesso!');
       navigate(`/events/${id}`);
     } catch (error: any) {
@@ -319,6 +337,64 @@ const EditEventPage: React.FC = () => {
               />
               {errors.address && (
                 <p className="mt-1 text-sm text-red-600">{errors.address.message}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Imagens do Evento */}
+          <div className="bg-white rounded-lg shadow-sm p-6">
+            <h2 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
+              <PhotoIcon className="w-5 h-5 mr-2" />
+              Adicionar Imagens
+            </h2>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  URL da Imagem
+                </label>
+                <input
+                  type="url"
+                  placeholder="https://exemplo.com/imagem.jpg"
+                  className="input-field"
+                  onChange={(e) => {
+                    const url = e.target.value;
+                    if (url) {
+                      addImage(url, 'Imagem do evento');
+                    }
+                  }}
+                />
+              </div>
+
+              <div className="text-sm text-gray-500">
+                💡 Dica: Use URLs de imagens públicas (ex: Unsplash, Picsum) ou faça upload em serviços como Imgur
+              </div>
+
+              {/* Mostrar imagens já adicionadas */}
+              {eventImages.length > 0 && (
+                <div className="mt-4">
+                  <h3 className="text-sm font-medium text-gray-700 mb-2">Imagens a serem adicionadas:</h3>
+                  <div className="space-y-2">
+                    {eventImages.map((image, index) => (
+                      <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <div className="flex items-center space-x-3">
+                          <img src={image.url} alt={image.caption} className="w-12 h-12 object-cover rounded" />
+                          <div>
+                            <p className="text-sm font-medium text-gray-900">{image.caption}</p>
+                            <p className="text-xs text-gray-500">{image.url}</p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setEventImages(prev => prev.filter((_, i) => i !== index))}
+                          className="text-red-500 hover:text-red-700"
+                        >
+                          <TrashIcon className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           </div>

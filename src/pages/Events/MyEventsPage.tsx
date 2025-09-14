@@ -344,3 +344,4 @@ const MyEventsPage: React.FC = () => {
 };
 
 export default MyEventsPage;
+
