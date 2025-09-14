@@ -83,6 +83,20 @@ export const categoriesAPI = {
     const response: AxiosResponse<ApiResponse<Category>> = await api.get(`/categories/${id}`);
     return response.data.data!;
   },
+
+  create: async (data: { name: string; description: string; color: string; icon: string }): Promise<Category> => {
+    const response: AxiosResponse<ApiResponse<Category>> = await api.post('/categories', { category: data });
+    return response.data.data!;
+  },
+
+  update: async (id: number, data: Partial<{ name: string; description: string; color: string; icon: string }>): Promise<Category> => {
+    const response: AxiosResponse<ApiResponse<Category>> = await api.put(`/categories/${id}`, { category: data });
+    return response.data.data!;
+  },
+
+  delete: async (id: number): Promise<void> => {
+    await api.delete(`/categories/${id}`);
+  },
 };
 
 // Events API
@@ -203,6 +217,7 @@ export const notificationsAPI = {
     await api.patch('/notifications/mark_all_as_read');
   },
 };
+
 
 export default api;
 

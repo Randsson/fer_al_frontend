@@ -147,11 +147,6 @@ export const useEvent = (id: number) => {
       
       const message = result.interested ? 'Interesse adicionado!' : 'Interesse removido!';
       toast.success(message);
-      
-      // Buscar o evento atualizado do servidor para garantir sincronização
-      const updatedEvent = await eventsAPI.getById(event.id);
-      console.log('toggleInterest: Server updated event', updatedEvent);
-      setEvent(updatedEvent);
     } catch (err: any) {
       console.error('toggleInterest: Error', err);
       const message = err.response?.data?.message || 'Erro ao atualizar interesse';
