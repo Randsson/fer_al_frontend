@@ -53,12 +53,14 @@ const Header: React.FC = () => {
             >
               Eventos
             </Link>
-            <Link 
-              to="/categories" 
-              className="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors"
-            >
-              Categorias
-            </Link>
+            {user?.user_type === 'admin' && (
+              <Link 
+                to="/categories" 
+                className="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors"
+              >
+                Categorias
+              </Link>
+            )}
             <Link 
               to="/about" 
               className="text-gray-700 hover:text-primary-500 px-3 py-2 text-sm font-medium transition-colors"
@@ -133,6 +135,12 @@ const Header: React.FC = () => {
                       </Link>
                     )}
                     <Link
+                      to="/my-interests"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                    >
+                      Meus Interesses
+                    </Link>
+                    <Link
                       to="/my-reviews"
                       className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                     >
@@ -198,13 +206,15 @@ const Header: React.FC = () => {
               >
                 Eventos
               </Link>
-              <Link
-                to="/categories"
-                className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50 rounded-md"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Categorias
-              </Link>
+              {user?.user_type === 'admin' && (
+                <Link
+                  to="/categories"
+                  className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50 rounded-md"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Categorias
+                </Link>
+              )}
               <Link
                 to="/about"
                 className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50 rounded-md"

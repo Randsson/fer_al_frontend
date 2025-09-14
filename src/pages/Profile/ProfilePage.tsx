@@ -1,9 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { UserIcon, EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
+import { useUserStats } from '../../hooks/useUserStats';
+import LoadingSpinner from '../../components/UI/LoadingSpinner';
+import { UserIcon, EnvelopeIcon, PhoneIcon, MapPinIcon, PencilIcon } from '@heroicons/react/24/outline';
 
 const ProfilePage: React.FC = () => {
   const { user } = useAuth();
+  const { stats, loading: statsLoading } = useUserStats();
 
   if (!user) {
     return (
@@ -86,9 +90,10 @@ const ProfilePage: React.FC = () => {
               )}
 
               <div className="pt-4">
-                <button className="btn-primary">
+                <Link to="/profile/edit" className="btn-primary">
+                  <PencilIcon className="w-4 h-4 mr-2 inline" />
                   Editar Perfil
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -97,53 +102,71 @@ const ProfilePage: React.FC = () => {
           <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-xl font-semibold text-gray-900 mb-6">Estatísticas</h2>
             
-            <div className="space-y-4">
-              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                <div>
-                  <p className="text-sm text-gray-500">Membro desde</p>
-                  <p className="text-gray-900 font-medium">
-                    {new Date(user.created_at).toLocaleDateString('pt-BR')}
-                  </p>
-                </div>
-                <div className="text-2xl">📅</div>
+            {statsLoading ? (
+              <div className="flex items-center justify-center py-8">
+                <LoadingSpinner size="lg" />
               </div>
-
-              {user.user_type === 'organizer' && (
-                <>
-                  <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                    <div>
-                      <p className="text-sm text-gray-500">Eventos criados</p>
-                      <p className="text-gray-900 font-medium text-xl">0</p>
-                    </div>
-                    <div className="text-2xl">🎪</div>
+            ) : (
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                  <div>
+                    <p className="text-sm text-gray-500">Membro desde</p>
+                    <p className="text-gray-900 font-medium">
+                      {new Date(user.created_at).toLocaleDateString('pt-BR')}
+                    </p>
                   </div>
+                  <div className="text-2xl">📅</div>
+                </div>
 
-                  <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                    <div>
-                      <p className="text-sm text-gray-500">Avaliação média</p>
-                      <p className="text-gray-900 font-medium text-xl">N/A</p>
+                {user.user_type === 'organizer' && (
+                  <>
+                    <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <p className="text-sm text-gray-500">Eventos criados</p>
+                        <p className="text-gray-900 font-medium text-xl">{stats.eventsCreated}</p>
+                      </div>
+                      <div className="text-2xl">🎪</div>
                     </div>
-                    <div className="text-2xl">⭐</div>
+
+                    <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <p className="text-sm text-gray-500">Avaliação média dos eventos</p>
+                        <p className="text-gray-900 font-medium text-xl">
+                          {stats.averageEventRating > 0 ? stats.averageEventRating.toFixed(1) : 'N/A'}
+                        </p>
+                        {stats.totalEventRatings > 0 && (
+                          <p className="text-xs text-gray-400">
+                            {stats.totalEventRatings} avaliações recebidas
+                          </p>
+                        )}
+                      </div>
+                      <div className="text-2xl">⭐</div>
+                    </div>
+                  </>
+                )}
+
+                <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                  <div>
+                    <p className="text-sm text-gray-500">Avaliações feitas</p>
+                    <p className="text-gray-900 font-medium text-xl">{stats.reviewsMade}</p>
+                    {stats.reviewsMade > 0 && (
+                      <p className="text-xs text-gray-400">
+                        Média: {stats.averageReviewRating.toFixed(1)} estrelas
+                      </p>
+                    )}
                   </div>
-                </>
-              )}
-
-              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                <div>
-                  <p className="text-sm text-gray-500">Avaliações feitas</p>
-                  <p className="text-gray-900 font-medium text-xl">0</p>
+                  <div className="text-2xl">💬</div>
                 </div>
-                <div className="text-2xl">💬</div>
-              </div>
 
-              <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                <div>
-                  <p className="text-sm text-gray-500">Eventos de interesse</p>
-                  <p className="text-gray-900 font-medium text-xl">0</p>
+                <div className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                  <div>
+                    <p className="text-sm text-gray-500">Eventos de interesse</p>
+                    <p className="text-gray-900 font-medium text-xl">{stats.eventsWithInterest}</p>
+                  </div>
+                  <div className="text-2xl">❤️</div>
                 </div>
-                <div className="text-2xl">❤️</div>
               </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -153,24 +176,38 @@ const ProfilePage: React.FC = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {user.user_type === 'organizer' && (
-              <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
+              <Link to="/create-event" className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
                 <div className="text-2xl mb-2">➕</div>
                 <h3 className="font-medium text-gray-900">Criar Evento</h3>
                 <p className="text-sm text-gray-500">Organize uma nova feirinha</p>
-              </button>
+              </Link>
             )}
 
-            <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
+            {user.user_type === 'organizer' && (
+              <Link to="/my-events" className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
+                <div className="text-2xl mb-2">🎪</div>
+                <h3 className="font-medium text-gray-900">Meus Eventos</h3>
+                <p className="text-sm text-gray-500">Gerenciar eventos criados</p>
+              </Link>
+            )}
+
+            <Link to="/my-interests" className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
+              <div className="text-2xl mb-2">❤️</div>
+              <h3 className="font-medium text-gray-900">Meus Interesses</h3>
+              <p className="text-sm text-gray-500">Eventos que marquei como interesse</p>
+            </Link>
+
+            <Link to="/my-reviews" className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
               <div className="text-2xl mb-2">💬</div>
               <h3 className="font-medium text-gray-900">Minhas Avaliações</h3>
               <p className="text-sm text-gray-500">Ver comentários feitos</p>
-            </button>
+            </Link>
 
-            <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
+            <Link to="/notifications" className="block p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-left">
               <div className="text-2xl mb-2">🔔</div>
               <h3 className="font-medium text-gray-900">Notificações</h3>
               <p className="text-sm text-gray-500">Gerenciar alertas</p>
-            </button>
+            </Link>
           </div>
         </div>
       </div>
