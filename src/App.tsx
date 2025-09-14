@@ -11,9 +11,19 @@ import Footer from './components/Layout/Footer';
 import HomePage from './pages/Home/HomePage';
 import EventsPage from './pages/Events/EventsPage';
 import EventDetailsPage from './pages/Events/EventDetailsPage';
+import CreateEventPage from './pages/Events/CreateEventPage';
+import EditEventPage from './pages/Events/EditEventPage';
+import MyEventsPage from './pages/Events/MyEventsPage';
+import MyInterestsPage from './pages/Events/MyInterestsPage';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
 import ProfilePage from './pages/Profile/ProfilePage';
+import EditProfilePage from './pages/Profile/EditProfilePage';
+import MyReviewsPage from './pages/Reviews/MyReviewsPage';
+import NotificationsPage from './pages/Notifications/NotificationsPage';
+import CategoriesPage from './pages/Categories/CategoriesPage';
+import CreateCategoryPage from './pages/Categories/CreateCategoryPage';
+import EditCategoryPage from './pages/Categories/EditCategoryPage';
 
 // Protected Route Component
 import ProtectedRoute from './components/Auth/ProtectedRoute';
@@ -40,6 +50,88 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <ProfilePage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/profile/edit" 
+                element={
+                  <ProtectedRoute>
+                    <EditProfilePage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/create-event" 
+                element={
+                  <ProtectedRoute>
+                    <CreateEventPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/events/:id/edit" 
+                element={
+                  <ProtectedRoute>
+                    <EditEventPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/my-events" 
+                element={
+                  <ProtectedRoute>
+                    <MyEventsPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/my-interests" 
+                element={
+                  <ProtectedRoute>
+                    <MyInterestsPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/my-reviews" 
+                element={
+                  <ProtectedRoute>
+                    <MyReviewsPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/notifications" 
+                element={
+                  <ProtectedRoute>
+                    <NotificationsPage />
+                  </ProtectedRoute>
+                } 
+              />
+              
+              {/* Categories Routes */}
+              <Route 
+                path="/categories" 
+                element={
+                  <ProtectedRoute requiredRole="admin">
+                    <CategoriesPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/categories/create" 
+                element={
+                  <ProtectedRoute requiredRole="admin">
+                    <CreateCategoryPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/categories/:id/edit" 
+                element={
+                  <ProtectedRoute requiredRole="admin">
+                    <EditCategoryPage />
                   </ProtectedRoute>
                 } 
               />

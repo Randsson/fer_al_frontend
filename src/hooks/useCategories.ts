@@ -27,10 +27,25 @@ export const useCategories = () => {
     fetchCategories();
   }, []);
 
+  const refetch = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await categoriesAPI.getAll();
+      setCategories(data);
+    } catch (err: any) {
+      const message = err.response?.data?.message || 'Erro ao carregar categorias';
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     categories,
     loading,
     error,
+    refetch,
   };
 };
 
