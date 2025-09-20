@@ -15,21 +15,74 @@ Interface web moderna para a plataforma Fer Al - conectando organizadores e visi
 
 ## 📦 Instalação
 
+### Pré-requisitos
+- **Node.js 18+**
+- **npm** ou **yarn**
+- **Fer Al API** rodando na porta 3000
+
+### 1. Clone o repositório
 ```bash
-# Clone o repositório
 git clone <repository-url>
 cd fer-al-frontend
+```
 
-# Instale as dependências
+### 2. Instale as dependências
+```bash
 npm install
+# ou
+yarn install
+```
 
-# Configure as variáveis de ambiente
+### 3. Configure as variáveis de ambiente
+```bash
+# Criar arquivo .env (se não existir)
 cp .env.example .env
-# Edite o .env com suas configurações
 
-# Inicie o servidor de desenvolvimento
+# Configurar URL da API
+echo "REACT_APP_API_URL=http://localhost:3000" >> .env
+```
+
+### 4. Certifique-se de que a API está rodando
+```bash
+# No diretório da API Rails
+cd ../fer_al_api
+rails server -p 3000
+```
+
+### 5. Inicie o frontend
+```bash
+# No diretório do frontend
+npm start
+# ou
+yarn start
+```
+
+A aplicação estará disponível em `http://localhost:3001`
+
+## 🚀 Executando o Projeto Completo
+
+### Opção 1: Terminais Separados
+```bash
+# Terminal 1 - Backend API
+cd fer_al_api
+rails server -p 3000
+
+# Terminal 2 - Frontend
+cd fer-al-frontend
 npm start
 ```
+
+### Opção 2: Script Automatizado
+```bash
+# Criar script de execução (se não existir)
+# No diretório raiz do projeto
+./start-dev.sh
+```
+
+### Verificação
+- **Backend**: http://localhost:3000/api/v1/events
+- **Frontend**: http://localhost:3001
+- **API Health**: http://localhost:3000/api/v1/health
 
 ## 🛠️ Scripts Disponíveis
 
@@ -81,24 +134,67 @@ src/
 
 ### ✅ Implementadas
 
-- **Autenticação completa** (login, registro, perfil)
-- **Listagem de eventos** com filtros e busca
-- **Detalhes de eventos** com informações completas
-- **Sistema de categorias** com cores e ícones
-- **Interface responsiva** para mobile e desktop
-- **Navegação intuitiva** com header e footer
-- **Notificações toast** para feedback do usuário
-- **Formulários validados** com React Hook Form
-- **Loading states** e tratamento de erros
+#### 🔐 Autenticação
+- **Login e registro** com validação completa
+- **Proteção de rotas** baseada em roles
+- **Gerenciamento de perfil** com estatísticas
+- **Logout seguro** com limpeza de tokens
 
-### 🚧 Em Desenvolvimento
+#### 📅 Eventos
+- **Listagem completa** com filtros e busca
+- **Detalhes de eventos** com informações completas
+- **Criação de eventos** (organizadores)
+- **Edição de eventos** (organizadores)
+- **Upload de imagens** para eventos
+- **Sistema de interesse** com toggle
+- **Eventos em destaque** e próximos
+- **Busca avançada** por categoria, localização
+
+#### 🏷️ Categorias
+- **Visualização pública** de categorias
+- **CRUD completo** para administradores
+- **Cores e ícones** personalizados
+- **Preview em tempo real** na criação/edição
+
+#### ⭐ Avaliações
+- **Sistema de reviews** completo
+- **Formulário de avaliação** com validação
+- **Listagem de avaliações** por evento
+- **Edição/exclusão** de avaliações próprias
+
+#### 🔔 Notificações
+- **Lista de notificações** do usuário
+- **Marcar como lida** individualmente
+- **Indicadores visuais** de novas notificações
+
+#### 🎯 Interesses
+- **Página "Meus Interesses"** com eventos marcados
+- **Botão de interesse** em eventos e cards
+- **Contagem de interessados** nos eventos
+- **Sincronização em tempo real**
+
+#### 👤 Perfil e Estatísticas
+- **Dashboard pessoal** com estatísticas
+- **Meus eventos** (organizadores)
+- **Minhas avaliações** 
+- **Eventos de interesse**
+- **Edição de perfil** completa
+
+#### 🎨 Interface
+- **Design responsivo** para mobile e desktop
+- **Navegação intuitiva** com header dinâmico
+- **Notificações toast** para feedback
+- **Loading states** e tratamento de erros
+- **Componentes reutilizáveis** bem estruturados
+
+### 🚧 Futuras Implementações
 
 - **Mapa interativo** para visualização de eventos
-- **Sistema de avaliações** e comentários
-- **Criação/edição de eventos** (organizadores)
-- **Notificações em tempo real**
-- **Sistema de interesse** em eventos
-- **Área administrativa**
+- **Notificações em tempo real** (WebSocket)
+- **Sistema de mensagens** entre usuários
+- **Relatórios e analytics** para organizadores
+- **Sistema de favoritos** avançado
+- **Integração com redes sociais**
 
 ## 🔗 Integração com API
 
